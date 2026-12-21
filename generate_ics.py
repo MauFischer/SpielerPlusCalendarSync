@@ -152,9 +152,8 @@ def login(session: requests.Session, email: str, password: str) -> None:
             data[name] = value
 
     data.setdefault("_csrf", "")
-    data["LoginForm[email]"] = email
-    data["LoginForm[password]"] = password
-    data["LoginForm[rememberMe]"] = "1"
+    data["username"] = email
+    data["password"] = password
 
     csrf_input = form.select_one('input[name="_csrf"]')
     if csrf_input and csrf_input.get("value"):
